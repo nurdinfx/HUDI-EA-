@@ -1,0 +1,88 @@
+; =====================================================
+; Hudi Gold Scalper - 1:2 RISK-TO-REWARD (CRYPTO)
+; Symbol: BTCUSDm | Entry: M5 | Trend: M15
+; Risk:Reward = 1 : 2 (SL = 1.5 ATR, TP = 3.0 ATR)
+; No blind chaining, no early profit-cutting
+; =====================================================
+
+MagicNumber=20240301
+EA_Comment=HudiRR2
+EnableLiveTrading=false
+VerboseLogging=true
+
+; --- CLEAN M5 / M15 TREND SIGNALS ---
+EntryTimeframe=5
+TrendTimeframe=15
+EMA_Fast=9
+EMA_Slow=21
+RSI_Period=14
+RSI_OB=70
+RSI_OS=30
+ATR_Period=14
+
+; --- RISK-BASED LOT SIZING (2% risk -> 4% reward) ---
+UseFixedLot=false
+FixedLot=0.01
+RiskPerBasketPct=2.0
+
+; --- TRUE 1:2 RISK-TO-REWARD ---
+ATR_SL_Multiplier=1.5
+ATR_TP_Multiplier=3.0
+UsePctBasketTPSL=true
+BasketTP_Pct=10.0
+BasketSL_Pct=-10.0
+BasketTP_USD=50.0
+BasketSL_USD=-50.0
+
+; --- LET WINNERS RUN TO 1:2 TP ---
+EnableBreakEven=true
+BE_TriggerATR=2.0
+BE_LockATR=0.2
+EnableTrailing=false
+TrailStartATR=2.5
+TrailDistATR=1.0
+EnableTrendContinuation=false
+ReentryCooldownSec=30
+CooldownBarsAfterSL=2
+PostSL_RiskFactor=1.0
+
+; --- BURST MODE OFF (NO BLIND CHAINING) ---
+EnableBurstMode=false
+BurstOrderCount=1
+BurstLotPerOrder=0.01
+BurstAutoScaleLot=false
+BurstScalePer100USD=0.01
+BurstUsePctTP=true
+BurstTP_Pct=4.0
+BurstSL_Pct=-2.0
+BurstTP_USD=10.0
+BurstSL_USD=-5.0
+BurstSL_ATR=1.5
+BurstTP_ATR=3.0
+BurstWinLotMultiplier=1.0
+BurstMaxWinSteps=1
+BurstInstantReentry=false
+
+; --- GRID OFF ---
+EnableGrid=false
+MaxGridPositions=1
+MaxPositionsPerDirection=1
+GridATR_Multiplier=1.0
+UseFixedGridLot=true
+GridLotMultiplier=1.0
+
+; --- CAPITAL PROTECTION ---
+DailyLossLimitPct=6.0
+DailyDrawdownPct=6.0
+MaxDrawdownPct=15.0
+MaxSpreadPoints=3000
+MaxSlippage=50
+MinFreeMarginPct=20.0
+CloseRetryCount=3
+CloseRetryDelayMs=150
+EquityStopPct=80.0
+
+ShowDashboard=true
+DashX=10
+DashY=30
+PersistFile=HudiGS_State.bin

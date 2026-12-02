@@ -1,0 +1,90 @@
+; =====================================================
+; Hudi Gold Scalper - 1:2 RR PYRAMIDING BURST (CRYPTO)
+; Symbol: BTCUSDm | Entry: M5 | Trend: M15
+; 1. Waits for clean M5+M15 setup with 1:2 RR Target TP (3.0 ATR)
+; 2. Opens 5 trades (0.01) -> closes at +$1.00 -> opens 5 (0.02)
+;    -> closes at +$2.00 -> opens 5 (0.04) -> closes at +$4.00
+; 3. STOPS chaining once 1:2 RR Target TP price is reached!
+; =====================================================
+
+MagicNumber=20240401
+EA_Comment=HudiPyramid
+EnableLiveTrading=false
+VerboseLogging=true
+
+; --- CLEAN M5 / M15 SETUP (NO M1 NOISE) ---
+EntryTimeframe=5
+TrendTimeframe=15
+EMA_Fast=9
+EMA_Slow=21
+RSI_Period=14
+RSI_OB=70
+RSI_OS=30
+ATR_Period=14
+
+; --- LOT SIZING ---
+UseFixedLot=false
+FixedLot=0.01
+RiskPerBasketPct=2.0
+
+; --- 1:2 RR TARGET ZONE (SL = 1.5 ATR, TP = 3.0 ATR) ---
+ATR_SL_Multiplier=1.5
+ATR_TP_Multiplier=3.0
+UsePctBasketTPSL=false
+BasketTP_Pct=10.0
+BasketSL_Pct=-10.0
+BasketTP_USD=50.0
+BasketSL_USD=-50.0
+
+EnableBreakEven=false
+BE_TriggerATR=2.0
+BE_LockATR=0.2
+EnableTrailing=false
+TrailStartATR=2.5
+TrailDistATR=1.0
+EnableTrendContinuation=true
+ReentryCooldownSec=2
+CooldownBarsAfterSL=2
+PostSL_RiskFactor=1.0
+
+; --- 1:2 RR PYRAMID BURST ---
+EnableBurstMode=true
+BurstOrderCount=5
+BurstLotPerOrder=0.01
+BurstAutoScaleLot=false
+BurstScalePer100USD=0.01
+BurstUsePctTP=false
+BurstTP_Pct=2.0
+BurstSL_Pct=-3.0
+BurstTP_USD=1.0
+BurstSL_USD=0.0
+BurstSL_ATR=2.0
+BurstTP_ATR=0.0
+BurstWinLotMultiplier=2.0
+BurstMaxWinSteps=2
+BurstInstantReentry=true
+BurstStopAtTargetRR=true
+
+; --- GRID OFF ---
+EnableGrid=false
+MaxGridPositions=10
+MaxPositionsPerDirection=5
+GridATR_Multiplier=1.0
+UseFixedGridLot=true
+GridLotMultiplier=1.0
+
+; --- CAPITAL PROTECTION ---
+DailyLossLimitPct=15.0
+DailyDrawdownPct=10.0
+MaxDrawdownPct=25.0
+MaxSpreadPoints=3000
+MaxSlippage=50
+MinFreeMarginPct=10.0
+CloseRetryCount=3
+CloseRetryDelayMs=150
+EquityStopPct=70.0
+
+ShowDashboard=true
+DashX=10
+DashY=30
+PersistFile=HudiGS_State.bin

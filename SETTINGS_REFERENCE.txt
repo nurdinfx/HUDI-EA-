@@ -1,0 +1,100 @@
+═══════════════════════════════════════════════════════════════
+  HUDI GOLD SCALPER V3 - OPTIMAL SETTINGS FOR M1 SCALPING
+═══════════════════════════════════════════════════════════════
+
+🎯 KEY CHANGES FROM DEFAULT:
+
+SIGNAL SECTION (Critical for frequent trades):
+  ✓ ScalpMinCandleBodyPct = 8.0    (was 15.0 - too restrictive)
+  ✓ ScalpMinADX = 0.0              (was 15.0 - disabled ADX filter)
+  ✓ ScalpRSI_Overbought = 80.0     (was 78.0 - wider range)
+  ✓ ScalpRSI_Oversold = 20.0       (was 22.0 - wider range)
+  ✓ UseMarketStructure = false     (disabled structure filter)
+
+PROP FIRM SECTION (Critical for drawdown baseline):
+  ✓ PropInitialBalance = 500.0     (YOUR DEPOSIT - never changes)
+  ✓ PropDailyLossPct = 0.0         (disabled daily cutoff)
+  ✓ PropMaxDrawdownPct = 10.0      (breach at equity < $450)
+
+═══════════════════════════════════════════════════════════════
+
+📋 HOW TO LOAD THESE SETTINGS:
+
+1. Open XAUUSD M1 chart
+2. Right-click chart → Expert Advisors → Properties (or F7)
+3. Click "Load" button (top right)
+4. Navigate to: Documents\HUDI GOLD SCALPER EA\
+5. Select: HudiGoldScalper_v3_OPTIMAL.set
+6. Click "Open"
+7. Verify PropInitialBalance = 500.0
+8. Click "OK"
+
+═══════════════════════════════════════════════════════════════
+
+✅ WHAT THESE SETTINGS DO:
+
+AGGRESSIVE SIGNAL GENERATION:
+  - Fires on smaller candles (8% body vs 15%)
+  - No ADX requirement (more opportunities)
+  - Wider RSI range (20-80 vs 22-78)
+  - Market structure filter disabled
+  → Result: Signals every 5-20 minutes on M1
+
+CORRECT DRAWDOWN BASELINE:
+  - Deposit locked at $500
+  - Breach level = $450 (10% max DD)
+  - Never re-seeds from equity/profit
+  - No daily loss limit blocking trades
+  → Result: Drawdown always measured from $500
+
+BASKET MANAGEMENT:
+  - 10 positions per basket
+  - $10 profit target per basket
+  - $25 max loss per basket (2.5:1 risk reward inverted)
+  - 2 hour max hold time
+  → Result: Quick scalps, controlled risk
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ BEFORE YOU START:
+
+1. Verify AutoTrading is ON (green button in toolbar)
+2. Check spread < 80 points (dashboard shows current spread)
+3. Confirm PropInitialBalance = 500.0 in settings
+4. Wait for STATE: WAIT_FOR_SIGNAL (not CHECK_CONDITIONS)
+5. First signal should appear within 10-30 minutes
+
+═══════════════════════════════════════════════════════════════
+
+🔍 TROUBLESHOOTING:
+
+If SIGNAL still shows NONE after 30 minutes:
+  → Check ScalpMinCandleBodyPct = 8.0 (not 15)
+  → Check ScalpMinADX = 0.0 (not 15)
+  → Verify ScalperMode = true
+  → Check ERROR message on dashboard
+
+If trades open but close immediately:
+  → Check spread (should be < 80 points)
+  → Verify InitialLot = 0.01 (not 0.00)
+  → Check free margin > 10%
+
+If drawdown breach shows incorrectly:
+  → Verify PropInitialBalance = 500.0 (NOT 527.92)
+  → Delete state file: C:\Users\nuurd\AppData\Roaming\MetaQuotes\Terminal\...\MQL5\Files\HudiV3_State_20263000.bin
+  → Reload EA with correct PropInitialBalance
+
+═══════════════════════════════════════════════════════════════
+
+📞 CURRENT STATUS TO EXPECT:
+
+Dashboard after loading settings:
+  STATE: WAIT_FOR_SIGNAL
+  SIGNAL: NONE → will change to BUY/SELL when conditions met
+  SCORE: N/A (scalper mode doesn't show score)
+  STRUCTURE: (any - filter disabled)
+  POSITIONS: 0/10
+  DEPOSIT: $500.00  ← MUST show this
+  DD BREACH: $450.00  ← MUST show this
+
+═══════════════════════════════════════════════════════════════

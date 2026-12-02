@@ -1,0 +1,115 @@
+; =====================================================
+; Hudi Gold Scalper - CRYPTO BURST AUTO-CYCLE  v2
+; Symbol: BTCUSDm   Account: $466+ Demo
+; Strategy (sida video):
+;   1. Furo 5 trades isla markiiba (burst)
+;   2. Markaad $2 total faaiido gaadho → xir dhammaan
+;   3. Isla markiiba fur 5 kale lot ka waawayn
+;   4. Kuwan wuu socon yahay ilaa 1:2 target la gaadho
+;
+; MagicNumber=20240101  ← ISKU MID DHAMMAAN PRESETS
+; CloseAllSymbolPositions=true ← xiraa DHAMMAAN trade-yada
+; BurstStopAtTargetRR=false    ← chain unlimited
+; =====================================================
+
+; --- GENERAL ---
+MagicNumber=20240101
+EA_Comment=HudiBurst
+EnableLiveTrading=false
+VerboseLogging=true
+
+; --- SIGNAL (M1 entry, M5 trend filter) ---
+EntryTimeframe=1
+TrendTimeframe=5
+EMA_Fast=9
+EMA_Slow=21
+RSI_Period=14
+RSI_OB=75
+RSI_OS=25
+ATR_Period=14
+
+; --- LOT SIZING ---
+UseFixedLot=false
+FixedLot=0.01
+RiskPerBasketPct=5.0
+
+; --- STANDARD TP/SL ---
+ATR_SL_Multiplier=1.5
+ATR_TP_Multiplier=2.0
+UsePctBasketTPSL=false
+BasketTP_Pct=2.0
+BasketSL_Pct=-3.0
+BasketTP_USD=5.0
+BasketSL_USD=-5.0
+
+; --- NO BREAK-EVEN / TRAILING ---
+EnableBreakEven=false
+BE_TriggerATR=1.5
+BE_LockATR=0.1
+EnableTrailing=false
+TrailStartATR=2.0
+TrailDistATR=1.0
+
+; --- FAST RE-ENTRY AFTER TP ---
+EnableTrendContinuation=true
+ReentryCooldownSec=2
+CooldownBarsAfterSL=1
+PostSL_RiskFactor=1.0
+
+; ==========================================
+; BURST MODE SETTINGS
+; ==========================================
+EnableBurstMode=true
+BurstOrderCount=5
+
+; Lot sizing: 0.01 per $100 equity
+;   At $466 → 0.01/order  (5×0.01 = 0.05 total)
+;   At $1000 → 0.01/order (still small, safe)
+BurstLotPerOrder=0.01
+BurstAutoScaleLot=false
+BurstScalePer100USD=0.01
+
+; *** BASKET TP/SL — CLOSE ALL AT $2 TOTAL PROFIT ***
+BurstUsePctTP=false
+BurstTP_Pct=2.0
+BurstSL_Pct=-3.0
+BurstTP_USD=2.0
+BurstSL_USD=0.0
+
+; Per-order ATR SL (individual safety net)
+BurstSL_ATR=3.0
+BurstTP_ATR=0.0
+
+; Progressive lot after each win
+BurstWinLotMultiplier=1.5
+BurstMaxWinSteps=3
+BurstInstantReentry=true
+BurstStopAtTargetRR=false
+
+; --- GRID (OFF) ---
+EnableGrid=false
+MaxGridPositions=10
+MaxPositionsPerDirection=5
+GridATR_Multiplier=1.0
+UseFixedGridLot=true
+GridLotMultiplier=1.0
+
+; --- RISK PROTECTION ---
+DailyLossLimitPct=30.0
+DailyDrawdownPct=25.0
+MaxDrawdownPct=50.0
+MaxSpreadPoints=5000
+MaxSlippage=100
+MinFreeMarginPct=5.0
+CloseRetryCount=5
+CloseRetryDelayMs=200
+EquityStopPct=20.0
+
+; *** CLOSE ALL SYMBOL TRADES (magic mismatch fix) ***
+CloseAllSymbolPositions=true
+
+; --- DASHBOARD ---
+ShowDashboard=true
+DashX=10
+DashY=30
+PersistFile=HudiGS_AutoCycle.bin

@@ -1,0 +1,69 @@
+; HudiGoldScalper_v3 - OPTIMAL SCALPER SETTINGS
+; Professional M1 Gold scalping - signals fire frequently
+; Drawdown measured from deposit baseline ONLY
+; Created for PropInitialBalance = $500
+
+; === General ===
+MagicNumber=20263000
+PrimaryTimeframe=1
+BasketOrderCount=10
+CooldownSeconds=5
+SlippagePoints=30
+
+; === Signal - AGGRESSIVE SCALPER MODE ===
+ScalperMode=true
+UseIntrabarSignal=true
+EMA_FastPeriod=9
+EMA_SlowPeriod=21
+RSI_Period=14
+ADX_Period=14
+ATR_Period=14
+ScalpRSI_Overbought=80.0
+ScalpRSI_Oversold=20.0
+ScalpMinCandleBodyPct=8.0
+ScalpMinADX=0.0
+
+; === Intelligent mode (not used when ScalperMode=true) ===
+MinConfluenceScore=3
+UseMarketStructure=false
+UseEMA200Filter=false
+UseMACDFilter=false
+UseCCIFilter=false
+
+; === Lots ===
+InitialLot=0.01
+LotIncrement=0.01
+MaximumLotPerTrade=0.20
+MaximumTotalBasketLots=2.00
+MaximumCycleNumber=10
+ProgressionMode=1
+ResetProgressionAfterLoss=true
+
+; === Basket exit ===
+BasketTP_Money=10.0
+BasketSL_Money=-25.0
+MaxHoldingMinutes=120
+
+; === Risk (0 = disabled) ===
+MaxDailyLossPct=0.0
+MaxEquityDrawdownPct=10.0
+MaxCyclesPerDay=50
+MaxConsecutiveLosses=10
+MinFreeMarginPct=10.0
+
+; === Prop firm - CRITICAL: Set PropInitialBalance to YOUR deposit ===
+PropInitialBalance=500.0
+PropDailyLossPct=0.0
+PropMaxDrawdownPct=10.0
+PropDrawdownType=0
+PropFirmName=HUDI
+PropTargetPct=10.0
+
+; === Filters ===
+MaxSpreadPoints=80
+UseSessionFilter=false
+SessionStartHour=0
+SessionEndHour=24
+
+; === Misc ===
+DebugLogging=false
